@@ -1,0 +1,28 @@
+# .NET
+bin/
+obj/
+*.user
+appsettings.*.local.json
+.env
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+out-tsc/
+
+# IDE / SO
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Word (arquivos temporários)
+~$*.docx

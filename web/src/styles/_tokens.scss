@@ -1,0 +1,49 @@
+// Tokens do sistema visual. Para mudar a identidade (cores, fonte, cantos), mexa só aqui.
+// A cor primária é a mesma do app Flutter (lib/app.dart), para os dois parecerem um produto só.
+:root {
+  // Fonte
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-xs: 0.75rem;
+  --fonte-sm: 0.875rem;
+  --fonte-md: 1rem;
+  --fonte-lg: 1.25rem;
+  --fonte-xl: 1.5rem;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+
+  // Cores da marca
+  --cor-primaria: #1b6e5a;
+  --cor-primaria-hover: #155746;
+  --cor-primaria-suave: #e3f1ec;
+  --cor-no-primaria: #ffffff;
+
+  // Neutros
+  --cor-texto: #1d2327;
+  --cor-texto-suave: #5f6b72;
+  --cor-borda: #d9dee3;
+  --cor-fundo: #f5f7f8;
+  --cor-superficie: #ffffff;
+
+  // Estados
+  --cor-sucesso: #1e7a3c;
+  --cor-sucesso-suave: #e6f4ea;
+  --cor-alerta: #8a5a00;
+  --cor-alerta-suave: #fdf2dc;
+  --cor-erro: #b42318;
+  --cor-erro-suave: #fdecea;
+  --cor-info: #1f5fa8;
+  --cor-info-suave: #e7f0fa;
+
+  // Forma e espaço
+  --raio: 8px;
+  --raio-lg: 12px;
+  --sombra: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 10%);
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --foco: 0 0 0 3px rgb(27 110 90 / 30%);
+}

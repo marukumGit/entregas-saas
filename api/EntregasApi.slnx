@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EntregasApi.Application/EntregasApi.Application.csproj" />
+    <Project Path="src/EntregasApi.Domain/EntregasApi.Domain.csproj" />
+    <Project Path="src/EntregasApi.Infra/EntregasApi.Infra.csproj" />
+    <Project Path="src/EntregasApi/EntregasApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EntregasApi.Tests/EntregasApi.Tests.csproj" />
+  </Folder>
+</Solution>

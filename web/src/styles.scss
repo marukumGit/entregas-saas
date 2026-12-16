@@ -1,0 +1,21 @@
+@use 'styles/tokens';
+@use 'styles/componentes';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--fonte-md);
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--cor-primaria); }
+
+.texto-suave { color: var(--cor-texto-suave); }
+.pendente { color: var(--cor-texto-suave); font-size: var(--fonte-sm); }

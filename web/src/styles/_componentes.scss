@@ -1,0 +1,120 @@
+// Estilo dos componentes de app/ui. Ficam aqui (globais) para os componentes serem só estrutura.
+
+// Botão: <button uiBotao> / <a uiBotao variante="secundario">
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: 40px;
+  padding: 0 var(--espaco-4);
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font: inherit;
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:focus-visible { outline: none; box-shadow: var(--foco); }
+  &:disabled, &[aria-disabled='true'] { opacity: 0.6; cursor: not-allowed; }
+
+  &--primario { background: var(--cor-primaria); color: var(--cor-no-primaria); }
+  &--primario:hover:not(:disabled) { background: var(--cor-primaria-hover); }
+  &--secundario { background: var(--cor-superficie); color: var(--cor-texto); border-color: var(--cor-borda); }
+  &--secundario:hover:not(:disabled) { background: var(--cor-fundo); }
+  &--perigo { background: var(--cor-erro); color: #fff; }
+  &--fantasma { background: transparent; color: var(--cor-texto-suave); }
+  &--fantasma:hover:not(:disabled) { background: var(--cor-fundo); color: var(--cor-texto); }
+  &--bloco { width: 100%; }
+
+  &[aria-busy='true']::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+  }
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+// Campo: <ui-campo rotulo="E-mail" [erro]="..."><input ... /></ui-campo>
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  margin-bottom: var(--espaco-4);
+
+  &__conteudo { display: flex; flex-direction: column; gap: var(--espaco-1); }
+  &__rotulo { font-size: var(--fonte-sm); font-weight: var(--peso-medio); }
+  &__dica { font-size: var(--fonte-xs); color: var(--cor-texto-suave); }
+  &__erro { font-size: var(--fonte-xs); color: var(--cor-erro); }
+
+  input, select, textarea {
+    min-height: 40px;
+    padding: 0 var(--espaco-3);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-superficie);
+    font: inherit;
+    color: inherit;
+
+    &:focus { outline: none; border-color: var(--cor-primaria); box-shadow: var(--foco); }
+  }
+
+  textarea { padding: var(--espaco-2) var(--espaco-3); min-height: 80px; }
+  &--com-erro :is(input, select, textarea) { border-color: var(--cor-erro); }
+}
+
+// Cartão
+.cartao {
+  display: block;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  padding: var(--espaco-5);
+  box-shadow: var(--sombra);
+
+  &__titulo { margin: 0 0 var(--espaco-4); font-size: var(--fonte-md); font-weight: var(--peso-forte); }
+}
+
+// Cabeçalho de página
+.cabecalho-pagina {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-5);
+
+  h1 { margin: 0; font-size: var(--fonte-xl); font-weight: var(--peso-forte); }
+  p { margin: var(--espaco-1) 0 0; color: var(--cor-texto-suave); }
+}
+
+// Alerta
+.alerta {
+  display: block;
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio);
+  font-size: var(--fonte-sm);
+  margin-bottom: var(--espaco-4);
+
+  &--erro { background: var(--cor-erro-suave); color: var(--cor-erro); }
+  &--sucesso { background: var(--cor-sucesso-suave); color: var(--cor-sucesso); }
+  &--alerta { background: var(--cor-alerta-suave); color: var(--cor-alerta); }
+  &--info { background: var(--cor-info-suave); color: var(--cor-info); }
+}
+
+// Tabela
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fonte-sm);
+
+  th, td { text-align: left; padding: var(--espaco-2) var(--espaco-3); border-bottom: 1px solid var(--cor-borda); }
+  th { color: var(--cor-texto-suave); font-weight: var(--peso-medio); }
+  tbody tr:hover { background: var(--cor-fundo); }
+  &__inativo td { color: var(--cor-texto-suave); }
+}

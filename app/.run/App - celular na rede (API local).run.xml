@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <!-- Celular de verdade no Wi-Fi: troque IP_DO_SEU_PC pelo IP do computador (ipconfig) e suba a API com --urls http://0.0.0.0:5163 -->
+  <configuration default="false" name="App - celular na rede (API local)" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="additionalArgs" value="--dart-define=API_URL=http://IP_DO_SEU_PC:5163" />
+    <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
+    <method v="2" />
+  </configuration>
+</component>
