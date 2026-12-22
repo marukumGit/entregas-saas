@@ -1,46 +1,73 @@
-# Olá, eu sou o Marcelo Hiroshi Hirano 👋
+# Entregas SaaS
 
-**Desenvolvedor Full Stack | C# / .NET, Angular, Flutter e Android (Kotlin)**
-📍 Nova Odessa, SP, Brasil · 🌐 Disponível para trabalho remoto · 🇯🇵 3 anos de experiência no Japão
+Sistema multiempresa para o RH controlar a entrega de itens (cestas de Natal, brindes, kits) e a entrada em eventos, com o colaborador presente.
 
-Analista de Desenvolvimento de Sistemas com mais de 16 anos em TI, sendo 13 dedicados ao desenvolvimento de software corporativo. Atuo em todo o ciclo: levantamento de requisitos com o cliente, modelagem, desenvolvimento, correção de bugs e implantação. Já entreguei projetos para empresas como Honda e IBM, nas áreas de RH, logística, gestão de frota, seguros, aprovação de compras, agronegócio e software automotivo.
+Projeto pessoal de [Marcelo Hiroshi Hirano](https://github.com/marukumGit).
 
-## 🛠️ Tecnologias
+`.NET 10` `C#` `EF Core` `SQL Server` `Angular` `TypeScript` `Flutter` `Dart`
 
-| Área | Tecnologias |
+## O que o sistema faz
+
+- **Aplicativo (Flutter):** identifica o colaborador por QR Code, CPF ou nome e registra a entrega com assinatura ou foto. Funciona sem internet e envia os registros quando a conexão volta.
+- **Painel web (Angular):** importa colaboradores por planilha e mostra relatórios, usuários e perfis.
+- **API (.NET 10):** autentica usuários, isola os dados de cada empresa e recebe os registros do aplicativo.
+
+## Decisões técnicas
+
+| Problema | Solução |
 |---|---|
-| Back-end | C#, .NET, PHP (CakePHP), Java |
-| Front-end | Angular, TypeScript, JavaScript, HTML, CSS |
-| Mobile | Flutter (Dart), Android nativo, Kotlin, Jetpack Compose |
-| Bancos de dados | Microsoft SQL Server, MySQL, MongoDB, Amazon DynamoDB (AWS) |
-| Outros | Linux, Shell Script, Delphi, C/C++ |
+| Portaria sem internet | Banco local SQLite (drift) e fila de sincronização no aplicativo |
+| Reenvio do mesmo registro | UUID gerado no aparelho. Se ele já foi gravado, a API não duplica |
+| Dados de uma empresa visíveis para outra | Filtro global do EF Core por empresa, fechado por padrão |
+| Sessão segura | JWT de 15 minutos com rotação do refresh token |
+| Tentativas de senha | Limite de 10 chamadas por minuto por IP nas rotas de login |
 
-## 🚀 Projetos
+## Organização
 
-### [Entregas SaaS](https://github.com/marukumGit/entregas-saas)
+```
+api/   API em camadas: Domain, Application, Infra e EntregasApi, com testes xUnit
+app/   aplicativo Flutter
+web/   painel Angular
+```
 
-Sistema multiempresa para o RH controlar entregas de itens (cestas de Natal, brindes, kits) e a entrada em eventos, com o colaborador presente.
+Detalhes em [app/README.md](app/README.md) e [web/README.md](web/README.md).
 
-- **App Flutter offline-first:** SQLite (drift) com fila de sincronização, leitura de QR Code, assinatura na tela e sessão segura com renovação automática do token.
-- **API .NET 10 em camadas:** EF Core, SQL Server, JWT com rotação de refresh token, isolamento entre empresas e registros idempotentes (UUID gerado no aparelho), com testes xUnit.
-- **Painel Angular:** importação de colaboradores, relatórios e usuários, com design tokens e componentes reutilizáveis.
-- **Modo demo:** roda sem banco, com dados fictícios. Login: `admin@demo.local` / `123456`.
+## Como executar no modo demo
 
-`Flutter` `Dart` `.NET 10` `C#` `Angular` `SQL Server` `EF Core`
+O modo demo usa banco em memória e dados fictícios. Não precisa de SQL Server.
 
-## 💼 Destaques
+**1. API** (requer .NET 10)
 
-- **LSL Brasil / Honda Brasil (2022–2026):** sistema de RH com back-end C# / .NET + SQL Server, web em Angular e app Android em Kotlin com Jetpack Compose. Também: controle de entregas de brindes e gestão logística com controle de frota.
-- **Japão – clientes IBM e Honda (2019–2022):** recursos para o navegador do Honda Civic Type R (LogR) em Java e DynamoDB; sistemas de seguros de frota, aprovação de compras e monitoramento de cultivo hidropônico.
-- **Virtos Backup Automáticos (2013–2018):** software de backup automático para empresas (Delphi, C/C++, C#).
+```bash
+dotnet run --project api/src/EntregasApi --launch-profile demo
+```
 
-## 🤝 Trabalho voluntário
+O Swagger abre em http://localhost:5163/swagger.
 
-Site da [Associação Cavalcanti Judô](https://www.associacaocavalcantijudo.com.br/), com campeonatos, galeria, horários de treino e área administrativa (PHP, CakePHP).
+**2. Painel web**
 
-## 📫 Contato
-LinkedIn · Telefone/WhatsApp: +55 19 98357-5982
+```bash
+cd web
+npm install
+npm start
+```
 
-[LinkedIn](https://www.linkedin.com/in/marcelo-hirano-758296177/) · Telefone/WhatsApp: +55 19 98357-5982
+Abra http://localhost:4200.
 
-> Os projetos profissionais pertencem aos clientes e não estão publicados aqui. Os projetos acima são pessoais.
+**3. Aplicativo, no emulador Android**
+
+```bash
+cd app
+flutter pub get
+flutter run --dart-define=API_URL=http://10.0.2.2:5163
+```
+
+Usuários de demonstração: `admin@demo.local` e `entregador@demo.local`, com a senha `123456`.
+
+## Testes
+
+```bash
+dotnet test api/EntregasApi.slnx
+cd web && npm test
+cd app && flutter test
+```
